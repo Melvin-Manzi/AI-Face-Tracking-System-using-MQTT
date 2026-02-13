@@ -17,8 +17,8 @@
 
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: #0d1117;
-            color: #c9d1d9;
+            background: linear-gradient(135deg, #1a0f2e, #0f172a);
+            color: #e0e7ff;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -28,18 +28,19 @@
         /* ─── Header ────────────────────────────────────────────── */
         header {
             width: 100%;
-            background: linear-gradient(135deg, #161b22 0%, #1a2233 100%);
-            border-bottom: 1px solid #30363d;
+            background: linear-gradient(90deg, #2e1065, #0e7490);
+            border-bottom: 1px solid #334155;
             padding: 18px 32px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
         }
 
         header h1 {
             font-size: 1.3rem;
             font-weight: 600;
-            color: #58a6ff;
+            color: #67e8f9;
         }
 
         .conn-badge {
@@ -51,18 +52,18 @@
         }
 
         .conn-badge.connected {
-            background: #1b4332;
-            color: #40c057;
+            background: #064e3b;
+            color: #34d399;
         }
 
         .conn-badge.disconnected {
-            background: #3d1f1f;
+            background: #450a0a;
             color: #f87171;
         }
 
         .conn-badge.connecting {
-            background: #3d3520;
-            color: #fbbf24;
+            background: #422006;
+            color: #facc15;
         }
 
         /* ─── Main Grid ─────────────────────────────────────────── */
@@ -77,17 +78,18 @@
 
         /* ─── Card ──────────────────────────────────────────────── */
         .card {
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 12px;
+            background: #1e1b4b;
+            border: 1px solid #334155;
+            border-radius: 14px;
             padding: 20px 24px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.05);
         }
 
         .card h2 {
             font-size: 0.78rem;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: #8b949e;
+            color: #94a3b8;
             margin-bottom: 10px;
         }
 
@@ -98,19 +100,19 @@
 
         /* ─── Status-specific colors ────────────────────────────── */
         .status-MOVE_LEFT {
-            color: #f9826c;
+            color: #f472b6;
         }
 
         .status-MOVE_RIGHT {
-            color: #79c0ff;
+            color: #60a5fa;
         }
 
         .status-CENTERED {
-            color: #56d364;
+            color: #22d3ee;
         }
 
         .status-NO_FACE {
-            color: #8b949e;
+            color: #94a3b8;
         }
 
         /* ─── Servo Visualization ───────────────────────────────── */
@@ -133,18 +135,20 @@
             font-size: 2.4rem;
             transition: opacity 0.2s, transform 0.2s;
             opacity: 0.2;
+            color: #c084fc;
         }
 
         .arrow.active {
             opacity: 1;
             transform: scale(1.15);
+            color: #22d3ee;
         }
 
         .face-icon {
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            background: #30363d;
+            background: #312e81;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -153,7 +157,7 @@
         }
 
         .face-icon.locked {
-            box-shadow: 0 0 0 3px #56d364, 0 0 16px rgba(86, 211, 100, 0.25);
+            box-shadow: 0 0 0 3px #22d3ee, 0 0 20px rgba(34, 211, 238, 0.6);
         }
 
         /* ─── Log ───────────────────────────────────────────────── */
@@ -166,11 +170,11 @@
             overflow-y: auto;
             font-family: 'Cascadia Code', 'Fira Code', monospace;
             font-size: 0.78rem;
-            background: #0d1117;
-            border: 1px solid #21262d;
+            background: #0f172a;
+            border: 1px solid #334155;
             border-radius: 8px;
             padding: 10px;
-            color: #8b949e;
+            color: #cbd5e1;
         }
 
         #log .entry {
@@ -178,7 +182,7 @@
         }
 
         #log .entry .ts {
-            color: #484f58;
+            color: #64748b;
             margin-right: 8px;
         }
 
@@ -186,7 +190,7 @@
         footer {
             padding: 16px;
             font-size: 0.72rem;
-            color: #484f58;
+            color: #64748b;
         }
     </style>
 </head>
@@ -202,19 +206,16 @@
     <!-- Cards Grid -->
     <div class="grid">
 
-        <!-- Movement Status -->
         <div class="card">
             <h2>Movement</h2>
             <div id="statusValue" class="value status-NO_FACE">—</div>
         </div>
 
-        <!-- Confidence -->
         <div class="card">
             <h2>Confidence</h2>
             <div id="confValue" class="value">—</div>
         </div>
 
-        <!-- Servo Direction Visualization -->
         <div class="card servo-vis">
             <h2>Servo Direction</h2>
             <div class="arrow-bar">
@@ -224,19 +225,16 @@
             </div>
         </div>
 
-        <!-- Timestamp -->
         <div class="card">
             <h2>Last Update</h2>
             <div id="tsValue" class="value" style="font-size:1.1rem;">—</div>
         </div>
 
-        <!-- Messages received -->
         <div class="card">
             <h2>Messages</h2>
             <div id="msgCount" class="value">0</div>
         </div>
 
-        <!-- Log -->
         <div class="card log-card">
             <h2>Event Log</h2>
             <div id="log"></div>
@@ -246,11 +244,9 @@
     <footer>Team elvin01 · Phase 1 · WebSocket ws://127.0.0.1:9002</footer>
 
     <script>
-        // ─── Configuration ─────────────────────────────────────────
         const WS_URL = "ws://127.0.0.1:9002";
         const MAX_LOG = 80;
 
-        // ─── DOM refs ──────────────────────────────────────────────
         const $badge = document.getElementById("connBadge");
         const $status = document.getElementById("statusValue");
         const $conf = document.getElementById("confValue");
@@ -264,7 +260,6 @@
         let messageCount = 0;
         let ws = null;
 
-        // ─── WebSocket Logic ───────────────────────────────────────
         function connect() {
             $badge.className = "conn-badge connecting";
             $badge.textContent = "Connecting…";
@@ -298,52 +293,42 @@
             };
         }
 
-        // ─── Handle Incoming Message ───────────────────────────────
         function handleMessage(data) {
             messageCount++;
             const status = data.status || "UNKNOWN";
             const confidence = data.confidence || 0;
             const timestamp = data.timestamp || 0;
 
-            // Update status display
             $status.textContent = status;
             $status.className = "value status-" + status;
 
-            // Update confidence
             $conf.textContent = (confidence * 100).toFixed(1) + "%";
 
-            // Update timestamp
             if (timestamp > 0) {
                 const d = new Date(timestamp * 1000);
                 $ts.textContent = d.toLocaleTimeString();
             }
 
-            // Update count
             $count.textContent = messageCount;
 
-            // Update arrows
             $arrowL.classList.toggle("active", status === "MOVE_LEFT");
             $arrowR.classList.toggle("active", status === "MOVE_RIGHT");
             $face.classList.toggle("locked", status !== "NO_FACE");
 
-            // Log
             addLog(status + "  conf=" + confidence.toFixed(2));
         }
 
-        // ─── Log Helper ────────────────────────────────────────────
         function addLog(text) {
             const now = new Date().toLocaleTimeString();
             const entry = document.createElement("div");
             entry.className = "entry";
             entry.innerHTML = '<span class="ts">' + now + '</span>' + text;
             $log.prepend(entry);
-            // Trim old entries
             while ($log.children.length > MAX_LOG) {
                 $log.removeChild($log.lastChild);
             }
         }
 
-        // ─── Start ─────────────────────────────────────────────────
         connect();
     </script>
 </body>
